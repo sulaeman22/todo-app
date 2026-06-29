@@ -1,18 +1,20 @@
-body {
-  font-family: Arial;
-  text-align: center;
-  margin-top: 50px;
-}
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let task = input.value;
 
-input {
-  padding: 10px;
-}
+    if (task === "") {
+        alert("Please enter a task");
+        return;
+    }
 
-button {
-  padding: 10px;
-}
+    let li = document.createElement("li");
+    li.innerText = task;
 
-li {
-  margin: 10px;
-  cursor: pointer;
+    li.onclick = function () {
+        li.remove();
+    };
+
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
 }
