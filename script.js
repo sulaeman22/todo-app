@@ -1,20 +1,32 @@
 function addTask() {
-    let input = document.getElementById("taskInput");
-    let task = input.value;
+  let input = document.getElementById("taskInput");
+  let task = input.value;
 
-    if (task === "") {
-        alert("Please enter a task");
-        return;
-    }
+  if (task === "") {
+    alert("Please enter a task");
+    return;
+  }
 
-    let li = document.createElement("li");
-    li.innerText = task;
+  let li = document.createElement("li");
 
-    li.onclick = function () {
-        li.remove();
-    };
+  let taskText = document.createElement("span");
+  taskText.innerText = task;
 
-    document.getElementById("taskList").appendChild(li);
+  taskText.onclick = function () {
+    taskText.style.textDecoration = "line-through";
+  };
 
-    input.value = "";
+  let deleteBtn = document.createElement("button");
+  deleteBtn.innerText = "Delete";
+
+  deleteBtn.onclick = function () {
+    li.remove();
+  };
+
+  li.appendChild(taskText);
+  li.appendChild(deleteBtn);
+
+  document.getElementById("taskList").appendChild(li);
+
+  input.value = "";
 }
