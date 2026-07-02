@@ -1,15 +1,12 @@
-arr = [1,4,7,2,0,9,0,4,7,0,0,4,1]
-num = 0
-new_arrr = []
+arr = [3,4,7,2,9,4,7,1,23,3,5]
 n = len(arr)
-
-for i in range(n):
-    if arr[i] != 0:
-        new_arrr.append(arr[i])
-    else:
-        num += 1
-
-print(new_arrr)
-new_arrr.extend([0]*num)
-print(new_arrr)
+print(n)
+for i in range(n-1):
+    for j in range(n-i-1):
+        
+        if arr[j] > arr[j+1]:
+            arr[j], arr[j+1] = arr[j+1], arr[j]
+    print(arr)
+    print(j)
+    print(i)
 
