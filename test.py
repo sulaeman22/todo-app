@@ -10,3 +10,4 @@ for i in range(n-1):
     print(j)
     print(i)
 
+#10-
